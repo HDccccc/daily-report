@@ -1,0 +1,53 @@
+name: Fubgun 新视频提醒
+
+on:
+  schedule:
+    # 每 10 分钟检查一次。GitHub 的定时任务用 UTC，每 10 分钟与时区无关。
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_push:
+        description: "只发一条测试消息，不发真实提醒"
+        type: boolean
+        default: true
+
+concurrency:
+  group: yt-fubgun-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 取代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 检查更新并推送
+        env:
+          WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
+          TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && inputs.test_push && '1' || '0' }}
+        run: python yt/check.py
+
+      - name: 存回已见记录
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A yt/
+          if git diff --staged --quiet; then
+            echo "记录没变化，不提交"
+          else
+            git commit -m "chore: 更新已见视频记录"
+            git pull --rebase --autostash || true
+            git push
+          fi
