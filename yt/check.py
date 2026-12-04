@@ -73,7 +73,7 @@ def resolve_channel_id() -> str | None:
 
 
 def unescape(s: str) -> str:
-    s = re.sub(r"<!$$CDATA\[(.*?)$$\]>", r"\1", s, flags=re.S)
+    s = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", s, flags=re.S)
     return htmllib.unescape(s).strip()
 
 
@@ -207,5 +207,5 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__&#8203;main__":
+if __name__ == "__main__":
     sys.exit(main())
