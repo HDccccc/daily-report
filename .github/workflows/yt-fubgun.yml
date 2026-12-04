@@ -2,7 +2,6 @@ name: Fubgun 新视频提醒
 
 on:
   schedule:
-    # 每 10 分钟检查一次。GitHub 的定时任务用 UTC，每 10 分钟与时区无关。
     - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
@@ -33,11 +32,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 环境自检
+        run: |
+          pwd
+          ls -l yt/
+          wc -c yt/check.py
+          python -V
+
       - name: 检查更新并推送
         env:
           WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
           TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && inputs.test_push && '1' || '0' }}
-        run: python yt/check.py
+        run: python -u yt/check.py
 
       - name: 存回已见记录
         run: |
