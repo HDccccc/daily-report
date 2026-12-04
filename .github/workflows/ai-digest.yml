@@ -1,0 +1,53 @@
+name: 实用技术日报
+
+on:
+  schedule:
+    # 每天 00:30 UTC = 北京 08:30，早报
+    - cron: "30 0 * * *"
+    # 每天 09:30 UTC = 北京 17:30，晚报
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ai-digest
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: 取代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 抓取候选
+        run: python -u ai-digest/collect.py --hours 26 --limit 90
+
+      - name: AI 整合并推送
+        env:
+          WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+        run: python -u ai-digest/report.py
+
+      - name: 存回已推记录
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ai-digest/state/
+          if git diff --staged --quiet; then
+            echo "没有新记录"
+          else
+            git commit -m "chore: 更新已推链接记录"
+            git pull --rebase --autostash || true
+            git push
+          fi
