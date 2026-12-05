@@ -2,7 +2,9 @@ name: Fubgun 新视频提醒
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # 每 30 分钟检查一次。GitHub 对高频 cron 会节流，*/10 实测一天只能跑几次；
+    # 30 分钟是能稳定触发的档位，代价是新视频最晚半小时后发现。
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       test_push:
@@ -32,18 +34,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 环境自检
-        run: |
-          pwd
-          ls -l yt/
-          wc -c yt/check.py
-          python -V
-
       - name: 检查更新并推送
         env:
           WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
           TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && inputs.test_push && '1' || '0' }}
-        run: python -u yt/check.py
+        run: python yt/check.py
 
       - name: 存回已见记录
         run: |
