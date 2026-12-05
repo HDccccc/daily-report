@@ -2,10 +2,10 @@ name: 实用技术日报
 
 on:
   schedule:
-    # 每天 00:30 UTC = 北京 08:30，早报
-    - cron: "30 0 * * *"
-    # 每天 09:30 UTC = 北京 17:30，晚报
-    - cron: "30 9 * * *"
+    # 北京 08:07（UTC 00:07）早报 / 17:37（UTC 09:37）晚报
+    # 刻意避开整点和半点：GitHub 在那些时刻负载最高，任务常被直接丢弃。
+    - cron: "7 0 * * *"
+    - cron: "37 9 * * *"
   workflow_dispatch:
 
 concurrency:
