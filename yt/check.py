@@ -235,7 +235,8 @@ def one_pass(state: dict) -> int:
 
 def main() -> int:
     # 手动点「运行」并勾选测试时，只发一条测试消息，用来确认密钥配对没有配对错
-    if (os.environ.get("TEST_PUSH") or "").strip() == "1":
+    test_flag = (os.environ.get("TEST_PUSH") or "").strip().lower()
+    if test_flag in ("1", "true", "yes", "y"):
         print("测试模式：只发一条测试消息")
         ok = push("配置成功，以后有新视频会推到这里", "")
         print("测试推送成功" if ok else "测试推送失败，检查 WXPUSHER_SPT 是否正确")
