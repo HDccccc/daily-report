@@ -1,16 +1,25 @@
 name: Fubgun 新视频提醒
 
+# 为什么不用 */30 这种分钟级 cron：
+# GitHub 对公共仓库的 schedule 节流极其严重，实测 `*/30` 一天只真跑 4~6 次，
+# 触发间隔能拉到 9~14 小时。2026-12-06 的视频 08:00 UTC 发布、12:19 UTC 才推
+# 出去，就是被 03:22 → 12:19 这个空档吃掉的 —— 跟抓取代码无关。
+# 所以改成「一天只给 5 个触发点，每次触发后进程自己长跑 5.5 小时，内部每 5 分钟
+# 轮询一次」：不依赖分钟级 cron，发现延迟回到 5 分钟级别，公共仓库 Actions 分钟
+# 数免费，长跑不花钱。5 个触发点互相重叠，丢一两个也还有覆盖。
 on:
   schedule:
-    # 每 30 分钟检查一次。GitHub 对高频 cron 会节流，*/10 实测一天只能跑几次；
-    # 30 分钟是能稳定触发的档位，代价是新视频最晚半小时后发现。
-    - cron: "*/30 * * * *"
+    - cron: "13 0 * * *"
+    - cron: "43 5 * * *"
+    - cron: "13 11 * * *"
+    - cron: "43 16 * * *"
+    - cron: "13 22 * * *"
   workflow_dispatch:
     inputs:
       test_push:
-        description: "只发一条测试消息，不发真实提醒"
         type: boolean
         default: true
+        description: 只发一条测试消息，不发真实提醒
 
 concurrency:
   group: yt-fubgun-check
@@ -22,31 +31,31 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    # 内部循环 330 分钟，留 25 分钟给 checkout / 提交状态。
+    # GitHub 单个 job 的硬上限是 6 小时，355 还在里面。
+    timeout-minutes: 355
     steps:
-      - name: 取代码
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: 装 Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: 检查更新并推送
+      - name: 轮询检查新视频
         env:
           WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
           TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && inputs.test_push && '1' || '0' }}
-        run: python yt/check.py
-
-      - name: 存回已见记录
+          LOOP_MINUTES: "330"
+          CHECK_INTERVAL: "300"
+        run: python -u yt/check.py
+      - name: 存档已见视频记录
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A yt/
           if git diff --staged --quiet; then
-            echo "记录没变化，不提交"
+            echo "状态无变化，跳过提交"
           else
             git commit -m "chore: 更新已见视频记录"
             git pull --rebase --autostash || true
