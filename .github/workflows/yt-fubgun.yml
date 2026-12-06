@@ -65,7 +65,10 @@ jobs:
       - name: 轮询检查新视频
         env:
           WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
-          TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && inputs.test_push && '1' || '0' }}
+          # 用字符串比，别用布尔真值判断：
+          # github.event.inputs.* 一律是字符串，'false' 是"非空字符串"= 真值，
+          # 之前写成 inputs.test_push 时勾掉复选框也照样进了测试分支。
+          TEST_PUSH: ${{ github.event.inputs.test_push == 'true' && '1' || '0' }}
           LOOP_MINUTES: "330"
           CHECK_INTERVAL: "300"
         run: python -u yt/check.py
