@@ -38,8 +38,10 @@ on:
     inputs:
       test_push:
         type: boolean
-        default: true
-        description: 只发一条测试消息，不发真实提醒
+        # 默认 false：点 Run workflow 就是真的开始盯，不默认只发测试。
+        # 想验推送通路时手动勾上。
+        default: false
+        description: 只发一条测试消息，不发真实提醒（勾上则不进入盯梢循环）
 
 concurrency:
   group: yt-fubgun-check
