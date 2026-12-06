@@ -1,16 +1,21 @@
 name: Fubgun 新视频提醒
 
-# 为什么不写 */30 这种分钟级 cron：
-# GitHub 对公共仓库的 schedule 节流极其严重，实测 `*/30` 一天只真跑 4~6 次，
-# 触发间隔能拉到 9~14 小时。2026-12-06 那条视频 08:00 UTC 发布、12:19 UTC 才推
-# 出去，就是被 03:22 → 12:19 这段空档吃掉的 —— 跟抓取代码本身无关。
+# 为什么不是简单的 */30 cron：
+# GitHub 对公共仓库的 schedule 节流极狠。实测 `*/30` 一天只真跑 4~6 次，
+# 12-05 22:13 → 12-06 03:22 → 12:19 这几段间隔就是它造成的。
+# 12-06 那条视频 08:00 UTC 发布、12:19 UTC 才推出去，延迟 4 小时跟抓取代码无关，
+# 纯粹是那 9 小时里 workflow 根本没被触发。
 #
-# 现在的做法：一天只给 6 个触发点（每 4 小时一个），每次触发后进程不退出，
-# 自己每 5 分钟轮询一次，连跑 235 分钟再收工。这样：
-#   - 不依赖分钟级 cron，触发再稀也不影响发现速度，延迟压到 5 分钟级；
-#   - 6 × 235 分钟 = 23.5 小时 < 24 小时，不会堆出排队积压（这是关键：
-#     concurrency 是 cancel-in-progress: false，跑超了会一天比一天晚）；
-#   - 公共仓库的 Actions 分钟数免费，长跑不额外花钱。
+# 现在的做法：把「等 cron 叫我」改成「我自己一直盯着」。
+#   - 每次触发后进程不退出，每 5 分钟轮询一次，连跑 330 分钟再收工 ——
+#     发现延迟从「几小时」压到 5 分钟级；
+#   - 收工前主动 dispatch 自己一次接力下去。run 之间只有十几秒的启动缝隙，
+#     等于全天在盯。cron 会被 GitHub 丢掉，接力不会断
+#     （workflow_dispatch 由 GITHUB_TOKEN 触发是官方允许的例外）；
+#   - 接力前先看队列，已经有人排着就不派，避免堆叠
+#     （concurrency 组本身也只保留一个运行中 + 一个排队）；
+#   - cron 那 6 个点留着当兜底：万一接力链断了，4 小时内一定被 cron 拉起来；
+#   - 公共仓库 Actions 分钟免费，长跑不额外花钱。
 on:
   schedule:
     - cron: "13 0 * * *"
@@ -32,13 +37,14 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    # 内部循环 235 分钟，留 25 分钟给 checkout / 提交状态。
-    # GitHub 单个 job 的硬上限是 6 小时，265 还在里面。
-    timeout-minutes: 265
+    # 内部循环 330 分钟，留 25 分钟给 checkout / 提交状态 / 接力。
+    # GitHub 单个 job 的硬上限是 6 小时，355 还在里面。
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +56,7 @@ jobs:
         env:
           WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
           TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && inputs.test_push && '1' || '0' }}
-          LOOP_MINUTES: "235"
+          LOOP_MINUTES: "330"
           CHECK_INTERVAL: "300"
         run: python -u yt/check.py
       - name: 存档已见视频记录
@@ -66,3 +72,20 @@ jobs:
             git pull --rebase --autostash || true
             git push
           fi
+      - name: 接力下一次
+        # 手动测试跑（test_push=true）不接力，免得点一下测试就挂上 4 小时。
+        if: always() && (github.event_name != 'workflow_dispatch' || github.event.inputs.test_push != 'true')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          wf="yt-fubgun.yml"
+          # concurrency 组保证同一时刻只有一个在跑，所以「运行中」的就是自己。
+          # 只需要看队列里有没有别人排着 —— 有就不再派，避免队列越堆越长。
+          queued=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?status=queued" --jq '.workflow_runs | length' 2>/dev/null || echo 0)
+          echo "队列中 $queued 个"
+          if [ "${queued:-0}" -gt 0 ]; then
+            echo "已有人排队，这次不接力"
+            exit 0
+          fi
+          gh workflow run "$wf" -R "$GITHUB_REPOSITORY" -F test_push=false
+          echo "已派出下一次"
