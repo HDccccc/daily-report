@@ -272,7 +272,13 @@ def main() -> int:
         state["rounds_today"] = rounds
         save_state(state)
 
+        # 每轮打一行，日志里能看出它真的在盯着，而不是卡住了。
         left = deadline - time.time() - TAIL_GUARD
+        print(
+            f"[{stamp()}] 第 {rounds} 轮完成，剩余 {max(0, int(left // 60))} 分钟"
+            f"（队列 {len(state.get('seen') or [])} 条）"
+        )
+
         if left < interval:
             break
         time.sleep(interval)
