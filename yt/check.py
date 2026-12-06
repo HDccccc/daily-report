@@ -7,6 +7,18 @@
 
 首次运行只建立基线（把当前已有的视频记为「已见过」），不推送。
 之后每次运行只推没见过的。
+
+—— 关于「视频发了 4 小时才收到推送」——
+
+根因不是抓取慢，是 GitHub Actions 的 schedule 在公共仓库上被严重节流：
+workflow 里写 `*/30`，实测一天只真正触发 4~6 次，间隔能拉到 14 小时。
+2026-12-06 那次视频 08:00 UTC 发布、12:19 UTC 才推出去，就是 03:22 → 12:19
+这个 9 小时的触发空档造成的，代码本身没问题。
+
+现在的做法：schedule 一天只给 5 个触发点，每次触发后这个进程不退出，自己在
+内部每 5 分钟轮询一次，连续跑 LOOP_MINUTES（默认 330 分钟 = 5h30m）再收工。
+不依赖 GitHub 的分钟级 cron（它靠不住），把发现延迟压回 5 分钟级别。
+公共仓库的 Actions 分钟数免费，长跑不额外花钱。
 """
 from __future__ import annotations
 
@@ -16,6 +28,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,6 +38,7 @@ STATE = BASE / "last_seen.json"
 
 CHANNEL_URL = "https://www.youtube.com/@Fubgun"
 FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+FEED_URL_BUST = "https://www.youtube.com/feeds/videos.xml?channel_id={cid}&_={ts}"
 WATCH_URL = "https://www.youtube.com/watch?v={vid}"
 WXPUSHER_URL = "https://wxpusher.zjiecode.com/api/send/message/simple-push"
 
@@ -32,20 +46,43 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
-KEEP_IDS = 40
+KEEP_IDS = 60
+
+# 一次 workflow 运行里，进程自己轮询多久 / 每轮间隔
+LOOP_MINUTES = int(os.environ.get("LOOP_MINUTES") or 330)
+INTERVAL = int(os.environ.get("CHECK_INTERVAL") or 300)
+# 收尾余量：留 90 秒给 save_state，别撞 job 的 timeout-minutes
+TAIL_GUARD = 90
+# 单轮里连续失败超过这个次数就不再重试本轮
+MAX_TRIES_PER_PASS = 3
+
+# 不主动屏蔽代理：Actions 机器上没有代理，本机则常常需要走系统代理才能到
+# youtube.com。用默认 opener，两条路子都对。
+_OPENER = urllib.request.build_opener()
 
 
-def http_get(url: str, timeout: int = 25) -> bytes:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": UA,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+def http_get(url: str, timeout: int = 25, bust: bool = False) -> bytes:
+    headers = {
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    if bust:
+        # YouTube 的 RSS 走 CDN，max-age=900。轮询间隔 5 分钟时这 15 分钟缓存
+        # 就是白扔的延迟，所以抓 feed 时带 no-cache + 唯一参数强制回源。
+        headers["Cache-Control"] = "no-cache"
+        headers["Pragma"] = "no-cache"
+    req = urllib.request.Request(url, headers=headers)
+    with _OPENER.open(req, timeout=timeout) as r:
         return r.read()
+
+
+def now_utc() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def stamp() -> str:
+    return now_utc().strftime("%Y-%m-%d %H:%M:%S")
 
 
 def load_state() -> dict:
@@ -78,7 +115,8 @@ def unescape(s: str) -> str:
 
 
 def fetch_entries(channel_id: str) -> list[dict]:
-    raw = http_get(FEED_URL.format(cid=channel_id)).decode("utf-8", "replace")
+    url = FEED_URL_BUST.format(cid=channel_id, ts=int(time.time()))
+    raw = http_get(url, bust=True).decode("utf-8", "replace")
     out = []
     for block in re.findall(r"<entry>(.*?)</entry>", raw, re.S):
         m = re.search(r"<yt:videoId>([\w-]{11})</yt:videoId>", block)
@@ -107,13 +145,15 @@ def is_live_content(video_id: str) -> bool:
     return re.search(r'"isLiveContent"\s*:\s*true', page) is not None
 
 
-def push(title: str, video_id: str) -> bool:
+def push(title: str, video_id: str, published: str = "") -> bool:
     spt = (os.environ.get("WXPUSHER_SPT") or "").strip()
     if not spt:
         print("    [错误] 没有配置 WXPUSHER_SPT")
         return False
     link = WATCH_URL.format(vid=video_id) if video_id else ""
     body = "<h3>Fubgun 发新视频了</h3>" f"<p><b>{htmllib.escape(title)}</b></p>"
+    if published:
+        body += f"<p>发布：{htmllib.escape(published)}</p>"
     if link:
         body += f'<p><a href="{link}">{link}</a></p>'
     payload = {
@@ -128,7 +168,7 @@ def push(title: str, video_id: str) -> bool:
         headers={"Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with _OPENER.open(req, timeout=20) as r:
             data = json.loads(r.read().decode("utf-8"))
         if data.get("code") == 1000:
             return True
@@ -139,37 +179,31 @@ def push(title: str, video_id: str) -> bool:
         return False
 
 
-def main() -> int:
-    # 手动点「运行」并勾选测试时，只发一条测试消息，用来确认密钥配对没有
-    if (os.environ.get("TEST_PUSH") or "").strip() == "1":
-        print("测试模式：只发一条测试消息")
-        ok = push("配置成功，以后有新视频会推到这里", "")
-        print("测试推送成功" if ok else "测试推送失败，检查 WXPUSHER_SPT 是否正确")
-        return 0 if ok else 1
-
-    state = load_state()
+def one_pass(state: dict) -> int:
+    """跑一轮检查，返回本轮推送成功的条数。状态就地更新。"""
     seen: list[str] = list(state.get("seen") or [])
     seen_set = set(seen)
     first_run = not seen_set
-    dirty = False
 
     cid = state.get("channel_id")
     if not cid:
         cid = resolve_channel_id()
         if not cid:
             print("[错误] 拿不到频道 ID，频道页结构可能变了")
-            return 1
+            return 0
         state["channel_id"] = cid
-        dirty = True
         print(f"频道 ID：{cid}")
 
     entries = fetch_entries(cid)
     if not entries:
         print("[错误] RSS 里没有条目，可能被限流或频道没有公开视频")
-        return 1
+        return 0
 
     new = [e for e in entries if e["id"] not in seen_set]
-    print(f"RSS {len(entries)} 条，其中没见过的 {len(new)} 条")
+    if not new:
+        return 0
+
+    print(f"[{stamp()}] RSS {len(entries)} 条，其中没见过的 {len(new)} 条")
 
     pushed_ids: list[str] = []
     if first_run:
@@ -182,28 +216,62 @@ def main() -> int:
                 pushed_ids.append(e["id"])
                 continue
             print(f"  [新视频] {e['title'][:50]}")
-            if push(e["title"], e["id"]):
+            if push(e["title"], e["id"], e["published"]):
                 pushed_ids.append(e["id"])
                 print("    -> 已推送")
             else:
-                print("    -> 推送失败，下次重试")
+                print("    -> 推送失败，下一轮重试")
 
     if pushed_ids:
         state["seen"] = (pushed_ids + seen)[:KEEP_IDS]
-        dirty = True
+        return len([i for i in pushed_ids if i not in seen_set])
+    return 0
 
-    today = datetime.now(timezone.utc).date().isoformat()
-    if state.get("heartbeat") != today:
-        state["heartbeat"] = today
-        dirty = True
 
-    if dirty:
-        state["last_check"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+def main() -> int:
+    # 手动点「运行」并勾选测试时，只发一条测试消息，用来确认密钥配对没有配对错
+    if (os.environ.get("TEST_PUSH") or "").strip() == "1":
+        print("测试模式：只发一条测试消息")
+        ok = push("配置成功，以后有新视频会推到这里", "")
+        print("测试推送成功" if ok else "测试推送失败，检查 WXPUSHER_SPT 是否正确")
+        return 0 if ok else 1
+
+    loop_minutes = max(0, LOOP_MINUTES)
+    interval = max(60, INTERVAL)
+    deadline = time.time() + loop_minutes * 60
+
+    print(f"[{stamp()}] 开始轮询：共 {loop_minutes} 分钟，每 {interval} 秒一轮")
+    state = load_state()
+
+    total_pushed = 0
+    rounds = 0
+    while True:
+        rounds += 1
+        failures = 0
+        while True:
+            try:
+                total_pushed += one_pass(state)
+                break
+            except Exception as e:  # noqa: BLE001
+                failures += 1
+                print(f"[warn] 第 {rounds} 轮失败（{failures}/{MAX_TRIES_PER_PASS}）：{e}")
+                if failures >= MAX_TRIES_PER_PASS:
+                    break
+                time.sleep(20)
+
+        today = now_utc().date().isoformat()
+        if state.get("heartbeat") != today:
+            state["heartbeat"] = today
+        state["last_check"] = now_utc().isoformat(timespec="seconds")
+        state["rounds_today"] = rounds
         save_state(state)
-        print("状态已更新")
-    else:
-        print("无变化")
 
+        left = deadline - time.time() - TAIL_GUARD
+        if left < interval:
+            break
+        time.sleep(interval)
+
+    print(f"[{stamp()}] 收工：跑了 {rounds} 轮，本次共推送 {total_pushed} 条")
     return 0
 
 
