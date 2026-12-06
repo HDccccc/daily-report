@@ -1,0 +1,591 @@
+{
+  "date": "2026-12-06",
+  "count": 30,
+  "items": [
+    {
+      "rank": 1,
+      "appid": 730,
+      "peak": 1270141,
+      "last_week_rank": 1,
+      "rank_delta": 0,
+      "name": "Counter-Strike 2",
+      "genres": [
+        "动作",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "DLC×1",
+        "工坊UGC"
+      ],
+      "price": null,
+      "short_description": "二十多年来，在全球数百万玩家的共同铸就下，Counter-Strike 提供了精湛绝伦的竞技体验。而如今，CS 传奇的下一章即将揭开序幕，那就是 Counter-Strike 2。"
+    },
+    {
+      "rank": 2,
+      "appid": 570,
+      "peak": 1097674,
+      "last_week_rank": 3,
+      "rank_delta": 1,
+      "name": "Dota 2",
+      "genres": [
+        "动作",
+        "策略",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "DLC×2",
+        "工坊UGC"
+      ],
+      "price": null,
+      "short_description": "每一天全球有数百万玩家化为一百余名Dota英雄展开大战。不论是游戏时间刚满10小时还是1000小时，比赛中总能找到新鲜感。定期的更新则保证游戏性、功能和英雄都能持续发展，Dota 2已真正地焕发了生命。"
+    },
+    {
+      "rank": 3,
+      "appid": 578080,
+      "peak": 833539,
+      "last_week_rank": 2,
+      "rank_delta": -1,
+      "name": "PUBG: BATTLEGROUNDS",
+      "genres": [
+        "动作",
+        "冒险",
+        "大型多人在线",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费"
+      ],
+      "price": null,
+      "short_description": "《PUBG》，这款引领战术竞技热潮、紧张刺激的胜者为王射击游戏，现已开放免费游玩！在丰富多变的地图中降落，搜寻独特武器和物资，在不断缩小的安全区中求生，每个转角都可能是你的末路。"
+    },
+    {
+      "rank": 4,
+      "appid": 431960,
+      "peak": 119169,
+      "last_week_rank": 4,
+      "rank_delta": 0,
+      "name": "Wallpaper Engine：壁纸引擎",
+      "genres": [
+        "休闲",
+        "独立",
+        "动画制作和建模",
+        "设计和插画",
+        "照片编辑",
+        "实用工具"
+      ],
+      "signals": [
+        "DLC×1",
+        "工坊UGC",
+        "买断¥ 22.90"
+      ],
+      "price": "¥ 22.90",
+      "short_description": "您可以在桌面上使用惊艳的动态壁纸。可以将您自己的图片制成动画以创建新壁纸，或导入视频/网站并在 Steam 创意工坊上分享！"
+    },
+    {
+      "rank": 5,
+      "appid": 4262460,
+      "peak": 446310,
+      "last_week_rank": 5,
+      "rank_delta": 0,
+      "name": "ROB RUN",
+      "genres": [
+        "动作",
+        "大型多人在线",
+        "角色扮演",
+        "模拟",
+        "免费开玩",
+        "抢先体验"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "MMO",
+        "抢先体验"
+      ],
+      "price": null,
+      "short_description": "ROB RUN is a brutal crime sandbox featuring thousands of players. Rise above everyone through the grit, the grime, and the struggle. Break free and take yourself from squalor by any means."
+    },
+    {
+      "rank": 6,
+      "appid": 1422450,
+      "peak": 215763,
+      "last_week_rank": 6,
+      "rank_delta": 0,
+      "name": "Deadlock",
+      "genres": [
+        "动作"
+      ],
+      "signals": [
+        "国区无价"
+      ],
+      "price": null,
+      "short_description": "《异锁》是一款处于开发早期阶段的多人游戏。"
+    },
+    {
+      "rank": 7,
+      "appid": 1172470,
+      "peak": 232016,
+      "last_week_rank": 7,
+      "rank_delta": 0,
+      "name": "Apex Legends™",
+      "genres": [
+        "动作",
+        "冒险",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购"
+      ],
+      "price": null,
+      "short_description": "由Respawn Entertainment开发制作，屡获殊荣的《Apex Legends》，是一款免费大逃杀英雄射击游戏。在这款革命性的新一代大逃杀英雄射击游戏中，掌控日益丰富且拥有强大技能的传奇角色，深度体验战术小队玩法及创新游戏元素。"
+    },
+    {
+      "rank": 8,
+      "appid": 2868840,
+      "peak": 129354,
+      "last_week_rank": 8,
+      "rank_delta": 0,
+      "name": "Slay the Spire 2",
+      "genres": [
+        "独立",
+        "策略",
+        "抢先体验"
+      ],
+      "signals": [
+        "抢先体验",
+        "买断¥ 88.00"
+      ],
+      "price": "¥ 88.00",
+      "short_description": "标志性Rogue-like卡牌构筑游戏回归啦！在《杀戮尖塔2》中创建独特的卡组，遭遇各种奇异的生物，发掘含有无尽力量的遗物吧！"
+    },
+    {
+      "rank": 9,
+      "appid": 359550,
+      "peak": 92978,
+      "last_week_rank": 17,
+      "rank_delta": 8,
+      "name": "彩虹六号：围攻",
+      "genres": [
+        "动作",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "DLC×2"
+      ],
+      "price": null,
+      "short_description": "《彩虹六号：围攻》是一款精英团队战术射击游戏，高超的策略和行动力是制胜关键。"
+    },
+    {
+      "rank": 10,
+      "appid": 1938090,
+      "peak": 105333,
+      "last_week_rank": 10,
+      "rank_delta": 0,
+      "name": "使命召唤®",
+      "genres": [
+        "动作"
+      ],
+      "signals": [
+        "内购",
+        "DLC×46",
+        "国区无价"
+      ],
+      "price": null,
+      "short_description": "使命召唤®体验支持《现代战争® 4》、《黑色行动 7》和《使命召唤®：战争地带™》。"
+    },
+    {
+      "rank": 11,
+      "appid": 236390,
+      "peak": 93128,
+      "last_week_rank": 13,
+      "rank_delta": 2,
+      "name": "战争雷霆",
+      "genres": [
+        "动作",
+        "大型多人在线",
+        "模拟",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "DLC×39",
+        "MMO"
+      ],
+      "price": null,
+      "short_description": "War Thunder上最全面的免费、跨平台大型多人在线军事类游戏，专注于二战和冷战时期的航空、装甲车辆和海军舰艇。现在就加入进来参与在地面、天空和海洋进行的主要战事，并和来自全球各地的几百万玩家们在不断变化的环境中战斗。"
+    },
+    {
+      "rank": 12,
+      "appid": 3240220,
+      "peak": 122861,
+      "last_week_rank": 9,
+      "rank_delta": -3,
+      "name": "Grand Theft Auto V 增强版",
+      "genres": [
+        "动作",
+        "冒险",
+        "竞速"
+      ],
+      "signals": [
+        "内购",
+        "买断¥ 98.56"
+      ],
+      "price": "¥ 98.56",
+      "short_description": "体验娱乐业轰动一时的 Grand Theft Auto V 和 Grand Theft Auto 在线模式：现已更新换代，拥有震撼的视觉效果、更快的加载速度、3D 音效及更多内容，另有为 GTA 在线模式玩家提供的独家内容。"
+    },
+    {
+      "rank": 13,
+      "appid": 1174180,
+      "peak": 97704,
+      "last_week_rank": 14,
+      "rank_delta": 1,
+      "name": "Red Dead Redemption 2",
+      "genres": [
+        "动作",
+        "冒险"
+      ],
+      "signals": [
+        "内购",
+        "买断¥ 69.75"
+      ],
+      "price": "¥ 69.75",
+      "short_description": "亚瑟·摩根和范德林德帮众是一群逃亡在外的亡命之徒。联邦侦探和赏金猎人在他们的身后穷追不舍，亚瑟一行人必须在广袤蛮荒的腹地上四处劫掠、挣扎求生。"
+    },
+    {
+      "rank": 14,
+      "appid": 1091500,
+      "peak": 95080,
+      "last_week_rank": 11,
+      "rank_delta": -3,
+      "name": "赛博朋克 2077",
+      "genres": [
+        "角色扮演"
+      ],
+      "signals": [
+        "DLC×3",
+        "买断¥ 89.40"
+      ],
+      "price": "¥ 89.40",
+      "short_description": "《赛博朋克 2077》是一款开放世界动作冒险 RPG 游戏。故事发生在暗黑未来的夜之城，一座五光十色、危机四伏的超级大都会，权力更迭和无尽的身体改造是这里不变的主题。"
+    },
+    {
+      "rank": 15,
+      "appid": 322170,
+      "peak": 67211,
+      "last_week_rank": 15,
+      "rank_delta": 0,
+      "name": "Geometry Dash",
+      "genres": [
+        "动作",
+        "独立"
+      ],
+      "signals": [
+        "买断¥ 22.00"
+      ],
+      "price": "¥ 22.00",
+      "short_description": "Jump and fly your way through danger in this rhythm-based action platformer!"
+    },
+    {
+      "rank": 16,
+      "appid": 381210,
+      "peak": 61915,
+      "last_week_rank": 16,
+      "rank_delta": 0,
+      "name": "黎明杀机",
+      "genres": [
+        "动作"
+      ],
+      "signals": [
+        "DLC×39",
+        "买断¥ 37.50"
+      ],
+      "price": "¥ 37.50",
+      "short_description": "10年恐惧相伴。10年的惊吓与刺激体验。10年的残暴献祭与惊险逃脱。 永久困于邪恶的幻境之中，即使死亡也无法逃脱，这是一场需要勇气和智慧的较量，四名意志坚定的逃生者在残忍对局中面对嗜血杀手。选择一方，进入多人非对称竞技游戏世界，获得最佳恐怖游戏体验。"
+    },
+    {
+      "rank": 17,
+      "appid": 2767030,
+      "peak": 80652,
+      "last_week_rank": 19,
+      "rank_delta": 2,
+      "name": "漫威争锋",
+      "genres": [
+        "动作",
+        "冒险",
+        "休闲",
+        "大型多人在线",
+        "竞速",
+        "角色扮演",
+        "策略",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "DLC×2"
+      ],
+      "price": null,
+      "short_description": "《漫威争锋》是一款由漫威IP正版授权、网易自研的超级英雄PVP团队射击游戏。玩家可以从丰富多样的超级英雄阵容中挑选心仪角色，组成全明星队伍，在漫威多元宇宙中各种可破坏的地图上，利用独特的超能力进行精彩激战。成为超级英雄，集结你的小队，一起战斗吧！"
+    },
+    {
+      "rank": 18,
+      "appid": 2357570,
+      "peak": 61139,
+      "last_week_rank": 23,
+      "rank_delta": 5,
+      "name": "《守望先锋®》",
+      "genres": [
+        "动作",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "DLC×9"
+      ],
+      "price": null,
+      "short_description": "《守望先锋®》，一个值得为之奋战的未来！ 《守望先锋®》是一款长期运营并不断演化的免费团队动作游戏，战场设定在光明的未来，每场对战都是一次5v5或6v6的终极乱斗。"
+    },
+    {
+      "rank": 19,
+      "appid": 1973530,
+      "peak": 60301,
+      "last_week_rank": 18,
+      "rank_delta": -1,
+      "name": "Limbus Company",
+      "genres": [
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购"
+      ],
+      "price": null,
+      "short_description": "As the Executive Manager of Limbus Company, lead your group of twelve Sinners, venture into the buried facilities of Lobotomy Corporation, and lay claim on the Golden Boughs."
+    },
+    {
+      "rank": 20,
+      "appid": 4115450,
+      "peak": 97667,
+      "last_week_rank": 12,
+      "rank_delta": -8,
+      "name": "影之刃零",
+      "genres": [
+        "动作",
+        "角色扮演"
+      ],
+      "signals": [
+        "DLC×1",
+        "买断¥ 268.00"
+      ],
+      "price": "¥ 268.00",
+      "short_description": "由灵游坊自主研发及发行，虚幻5引擎打造的暗黑武侠动作冒险游戏。 你将化身心脏遭受重创的剑客，在仅余六十六天的生命里，逃亡于刀光剑影和腥风血雨之间，并粉碎一桩笼罩在整个武林上方的惊天阴谋。在失序末法的武林中以身证道，以命寻心。"
+    },
+    {
+      "rank": 21,
+      "appid": 252490,
+      "peak": 138599,
+      "last_week_rank": 27,
+      "rank_delta": 6,
+      "name": "Rust",
+      "genres": [
+        "动作",
+        "冒险",
+        "独立",
+        "大型多人在线",
+        "角色扮演"
+      ],
+      "signals": [
+        "内购",
+        "DLC×5",
+        "工坊UGC",
+        "MMO",
+        "买断¥ 138.00"
+      ],
+      "price": "¥ 138.00",
+      "short_description": "在《Rust》的世界里，生存即是唯一目标。万事万物都想要置你于死地：岛上的野生动物、其他居民、环境以及其他幸存者。尽一切可能，再熬过一个晚上吧。"
+    },
+    {
+      "rank": 22,
+      "appid": 230410,
+      "peak": 66406,
+      "last_week_rank": 21,
+      "rank_delta": -1,
+      "name": "Warframe 星际战甲",
+      "genres": [
+        "动作",
+        "角色扮演",
+        "免费开玩"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "DLC×14",
+        "工坊UGC"
+      ],
+      "price": null,
+      "short_description": "在这个以故事为导向的免费在线动作游戏中，觉醒为一个不可阻挡的战士，并与你的朋友一起战斗。跟随着神秘的 Lotus 的指引，在广阔的星系中直面敌对的派系，提升你的战甲等级，建立一个具有毁灭性火力的军械库；并在这个惊心动魄，且拥有独特第三人称战斗体验的庞大开放世界中发挥你的真正潜力。"
+    },
+    {
+      "rank": 23,
+      "appid": 271590,
+      "peak": 93427,
+      "last_week_rank": 20,
+      "rank_delta": -3,
+      "name": "Grand Theft Auto V 传承版",
+      "genres": [
+        "动作",
+        "冒险"
+      ],
+      "signals": [
+        "国区无价"
+      ],
+      "price": null,
+      "short_description": "PC 版Grand Theft Auto V 能够以超越 4K 的最高分辨率和 60 帧每秒的帧率，为您呈现屡获殊荣、令人痴迷的游戏世界——洛桑托斯市和布雷恩郡。"
+    },
+    {
+      "rank": 24,
+      "appid": 413150,
+      "peak": 78328,
+      "last_week_rank": 24,
+      "rank_delta": 0,
+      "name": "Stardew Valley",
+      "genres": [
+        "独立",
+        "角色扮演",
+        "模拟"
+      ],
+      "signals": [
+        "DLC×1",
+        "买断¥ 48.00"
+      ],
+      "price": "¥ 48.00",
+      "short_description": "你继承了你爷爷在星露谷留下的老旧农场。带着爷爷留下的残旧工具和几枚硬币开始了你的新生活。你能适应这小镇上的生活并且将这个杂草丛生的老旧农场变成一个繁荣的家吗？"
+    },
+    {
+      "rank": 25,
+      "appid": 250900,
+      "peak": 42856,
+      "last_week_rank": 25,
+      "rank_delta": 0,
+      "name": "The Binding of Isaac: Rebirth",
+      "genres": [
+        "动作"
+      ],
+      "signals": [
+        "DLC×5",
+        "买断¥ 48.00"
+      ],
+      "price": "¥ 48.00",
+      "short_description": "The Binding of Isaac: Rebirth is a randomly generated action RPG shooter with heavy Rogue-like elements. Following Isaac on his journey players will find bizarre treasures that change Isaac’s form giving him super human abilities and enabling him to fight off droves of mysterious creatures, discover secrets and fight his way to safety."
+    },
+    {
+      "rank": 26,
+      "appid": 105600,
+      "peak": 41107,
+      "last_week_rank": 26,
+      "rank_delta": 0,
+      "name": "Terraria",
+      "genres": [
+        "动作",
+        "冒险",
+        "独立",
+        "角色扮演"
+      ],
+      "signals": [
+        "DLC×2",
+        "工坊UGC",
+        "买断¥ 42.00"
+      ],
+      "price": "¥ 42.00",
+      "short_description": "挖掘，战斗，探索，建造！在这个动感十足的冒险游戏里没有什么是不可能的。四人包依然可用！"
+    },
+    {
+      "rank": 27,
+      "appid": 227300,
+      "peak": 49622,
+      "last_week_rank": 22,
+      "rank_delta": -5,
+      "name": "Euro Truck Simulator 2",
+      "genres": [
+        "独立",
+        "模拟"
+      ],
+      "signals": [
+        "DLC×108",
+        "工坊UGC",
+        "买断¥ 92.99"
+      ],
+      "price": "¥ 92.99",
+      "short_description": "像公路之王一样在欧洲穿行， 将价值不菲的货物完美送抵远方！往返于英国，比利时，德国，意大利，荷兰，波兰等众多城市；您的耐力，技巧，速度都被您发挥到了极致！"
+    },
+    {
+      "rank": 28,
+      "appid": 2272360,
+      "peak": 71163,
+      "last_week_rank": -1,
+      "rank_delta": -29,
+      "name": "Warhammer 40,000: Dawn of War IV",
+      "genres": [
+        "动作",
+        "策略"
+      ],
+      "signals": [
+        "DLC×2",
+        "买断¥ 258.00"
+      ],
+      "price": "¥ 258.00",
+      "short_description": "利用成就感十足的战略玩法，重回这个即时战略游戏系列的根源。指挥四种独特的《Warhammer 40,000》阵营，包含在本系列初次登场的机械修会！在超过 70 个史诗战役任务以及值得一玩再玩的背水一战 (Last Stand)、小规模冲突 (Skirmish) 与多人模式中奋勇杀敌。"
+    },
+    {
+      "rank": 29,
+      "appid": 438100,
+      "peak": 65298,
+      "last_week_rank": 30,
+      "rank_delta": 1,
+      "name": "VRChat",
+      "genres": [
+        "冒险",
+        "休闲",
+        "大型多人在线",
+        "模拟",
+        "体育",
+        "免费开玩",
+        "抢先体验"
+      ],
+      "signals": [
+        "本体免费",
+        "内购",
+        "MMO",
+        "抢先体验"
+      ],
+      "price": null,
+      "short_description": "Join our growing community as you explore, play, and help craft the future of social VR. Create worlds and custom avatars. Welcome to VRChat."
+    },
+    {
+      "rank": 30,
+      "appid": 550,
+      "peak": 35123,
+      "last_week_rank": 31,
+      "rank_delta": 1,
+      "name": "Left 4 Dead 2",
+      "genres": [
+        "动作"
+      ],
+      "signals": [
+        "工坊UGC",
+        "买断¥ 35.00"
+      ],
+      "price": "¥ 35.00",
+      "short_description": "Set in the zombie apocalypse, Left 4 Dead 2 is a co-operative action horror FPS takes you and your friends through the cities, swamps and cemeteries of the Deep South, from Savannah to New Orleans across five expansive campaigns."
+    }
+  ]
+}
